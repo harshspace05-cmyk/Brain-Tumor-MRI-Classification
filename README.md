@@ -1,79 +1,170 @@
-# Brain Tumor MRI Classification Using a Custom CNN
+# Brain Tumor MRI Classification using CNN
 
-Machine-learning project using a custom Convolutional Neural Network (CNN) to classify brain MRI images into four dataset categories: glioma, meningioma, no tumor, and pituitary.
+A custom Convolutional Neural Network (CNN) for classifying brain MRI images into four categories: **Glioma, Meningioma, Pituitary Tumor, and No Tumor.**
 
-> **Disclaimer:** This is an educational image-classification project, not a medical diagnostic tool. It must not be used for clinical decisions.
+## Performance Overview
+
+| Metric | Result |
+|:---|---:|
+| **Test Accuracy** | **88.75%** |
+| Test Loss | 1.0775 |
+| Macro Precision | 0.89 |
+| Macro Recall | 0.89 |
+| Macro F1-score | 0.8843 |
+| Test Images | 1,600 |
+
+## Confusion Matrix
+
+### Raw Confusion Matrix
+
+![Confusion Matrix](results/confusion_matrix.png)
+
+### Normalized Confusion Matrix
+
+![Normalized Confusion Matrix](results/confusion_matrix_normalized.png)
+
+## Sample Predictions
+
+The following visualization shows examples of correctly and incorrectly classified MRI images.
+
+![Sample Test Predictions](results/sample_test_predictions.png)
 
 ## Dataset
 
-- **Source:** [Brain Tumor MRI Dataset – Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
-- **Creator/uploader:** Masoud Nickparvar
-- **Dataset size used:** 7,200 images (5,600 training and 1,600 testing, as organised in the project)
-- **Classes:** glioma, meningioma, notumor, pituitary
+**Source:** [Brain Tumor MRI Dataset – Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
 
-The dataset is not included in this repository. Download it from Kaggle and place its `Training/` and `Testing/` folders beside the Python scripts. Check the dataset's licence and terms before reuse or redistribution.
+**Author:** Masoud Nickparvar
 
-## Model and training
+| Dataset Split | Images |
+|:---|---:|
+| Training | 5,600 |
+| Testing | 1,600 |
+| Total | 7,200 |
 
-The V3 implementation is provided in `train_v3.py`. Its configuration is:
+**Classification Categories:**
+- Glioma
+- Meningioma
+- No Tumor
+- Pituitary
 
-- Input size: 128 × 128 RGB
-- Batch size: 32
-- Maximum epochs: 15
-- Validation split: 20% of the training directory
-- Random seed: 42
-- Optimizer: Adam (learning rate 0.0003)
-- Loss: sparse categorical cross-entropy
-- Metric: accuracy
-- Best checkpoint: selected using minimum validation loss
+A 20% validation split was created from the training dataset.
 
-The custom CNN uses convolutional layers with 32, 64, and 128 filters, max pooling, a 128-unit dense layer, dropout (0.5), and a four-class softmax output.
+## CNN Architecture
 
-The original `train_v3.py` was retained from the project. Its dataset path is configured as a local Windows path; update `dataset_path` in that script if you want to run training on another computer. Training is not required to run the evaluation script when the saved model is available.
+Custom CNN implemented using TensorFlow and Keras.
 
-## Evaluation of the saved V3 model
+| Layer | Configuration |
+|:---|:---|
+| Input | 128 × 128 × 3 |
+| Conv2D + MaxPooling | 32 filters |
+| Conv2D + MaxPooling | 64 filters |
+| Conv2D + MaxPooling | 128 filters |
+| Flatten | Feature vector |
+| Dense | 128 neurons, ReLU |
+| Dropout | 0.5 |
+| Output | 4 neurons, Softmax |
 
-`evaluate_best.py` loads the existing `brain_tumor_best.keras` checkpoint and evaluates it on the `Testing/` folder. It does **not** train or fine-tune the model.
+### Training Configuration
 
-Run from the repository root:
+| Parameter | Value |
+|:---|:---|
+| Optimizer | Adam |
+| Learning Rate | 0.0003 |
+| Loss | Sparse Categorical Crossentropy |
+| Batch Size | 32 |
+| Maximum Epochs | 15 |
+| Image Size | 128 × 128 |
+| Random Seed | 42 |
+| Checkpoint Selection | Minimum Validation Loss |
+
+## Class-wise Performance
+
+| Class | Precision | Recall | F1-score |
+|:---|---:|---:|---:|
+| Glioma | 0.93 | 0.72 | 0.82 |
+| Meningioma | 0.87 | 0.85 | 0.86 |
+| No Tumor | 0.84 | 1.00 | 0.92 |
+| Pituitary | 0.92 | 0.97 | 0.95 |
+
+## Installation and Execution
+
+Clone the repository:
+
+```bash
+git clone https://github.com/harshspace05-cmyk/Brain-Tumor-MRI-Classification.git
+cd Brain-Tumor-MRI-Classification
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Training
+
+Download the Kaggle dataset and arrange it into `Training/` and `Testing/` directories.
+
+```bash
+python train_v3.py
+```
+
+### Evaluation
+
+Place the existing trained model checkpoint in the project root.
 
 ```bash
 python evaluate_best.py
 ```
 
-The script saves test metrics, a classification report, confusion matrices, per-image predictions, and a sample prediction panel in `results/`.
+Evaluation outputs are saved in the `results/` directory.
 
-## Reported test results
+## Repository Structure
 
-The existing V3 model was evaluated on 1,600 test images:
+```text
+Brain-Tumor-MRI-Classification/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── train_v3.py
+├── evaluate_best.py
+│
+└── results/
+    ├── confusion_matrix.png
+    ├── confusion_matrix_normalized.png
+    ├── sample_test_predictions.png
+    ├── confusion_matrix.csv
+    ├── classification_report.txt
+    ├── classification_report.json
+    ├── test_metrics.json
+    └── test_predictions.csv
+```
 
-| Metric | Result |
-| Test accuracy | 88.75% |
-| Test loss | 1.0775 |
-| Macro precision | 89.14% |
-| Macro recall | 88.75% |
-| Macro F1-score | 88.43% |
+## Observations and Limitations
 
-### Class-wise results
+- The model achieved 88.75% accuracy on the supplied test split.
+- Pituitary and No Tumor showed comparatively strong recall.
+- Glioma had a lower recall of 72.5%, indicating scope for further investigation.
+- Evaluation was limited to the supplied dataset; independent external validation was not performed.
+- Original epoch-wise training history was not saved, so training and validation curves are unavailable.
 
-| Class | Precision | Recall | F1-score |
-| Glioma | 0.93 | 0.72 | 0.82 |
-| Meningioma | 0.87 | 0.85 | 0.86 |
-| No tumor | 0.84 | 1.00 | 0.92 |
-| Pituitary | 0.92 | 0.98 | 0.95 |
+## Technologies Used
 
-The confusion matrix and detailed classification report are in `results/`.
+Python · TensorFlow · Keras · NumPy · Matplotlib · Scikit-learn
 
-## Repository contents
+## Disclaimer
 
-- `train_v3.py` — original V3 CNN training script.
-- `evaluate_best.py` — evaluation script for the existing saved model; saves evaluation outputs.
-- `requirements.txt` — Python dependencies.
-- `results/` — generated evaluation outputs and figures.
-
-## Limitations
-
-- Evaluation is based on the supplied dataset split; external validation was not performed.
-- Performance differs across classes. Glioma recall (72.5%) is lower than the other class recalls.
-- Original epoch-wise training history was not saved, so original training/validation learning curves are not included.
-- The reported metrics do not establish clinical performance or generalisation to other datasets, scanners, or patient populations.
+This is an educational machine-learning project and is not intended for clinical diagnosis or medical decision-making.
