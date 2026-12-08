@@ -1,0 +1,18 @@
+# Dataset: download separately from Kaggle
+Training/
+Testing/
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
