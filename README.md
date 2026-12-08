@@ -17,17 +17,17 @@ A custom Convolutional Neural Network (CNN) for classifying brain MRI images int
 
 ### Raw Confusion Matrix
 
-![Confusion Matrix](results/confusion_matrix.png)
+![Confusion Matrix](results/confusion_matrix.webp)
 
 ### Normalized Confusion Matrix
 
-![Normalized Confusion Matrix](results/confusion_matrix_normalized.png)
+![Normalized Confusion Matrix](results/confusion_matrix_normalized.webp)
 
 ## Sample Predictions
 
 The following visualization shows examples of correctly and incorrectly classified MRI images.
 
-![Sample Test Predictions](results/sample_test_predictions.png)
+![Sample Test Predictions](results/sample_test_predictions.webp)
 
 ## Dataset
 
